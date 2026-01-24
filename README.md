@@ -46,15 +46,33 @@
 <div style="flex:1; min-width:320px;">
 
 <h3>Connect</h3>
+
 <p>
-  <a href="https://xarch.in" target="_blank">
-    <img src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/globe.svg" />
-  </a>
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank">
-    <img src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/linkedin.svg" />
-  </a>
   <a href="https://github.com/firecodespace" target="_blank">
-    <img src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/github.svg" />
+    <img height="32"
+         src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/github.svg"
+         alt="GitHub" />
+  </a>
+
+  <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank">
+    <img height="32"
+         src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/linkedin.svg"
+         alt="LinkedIn" />
+  </a>
+
+
+  <a href="https://discord.com/users/YOUR_DISCORD_ID" target="_blank">
+    <img height="32"
+         src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/discord.svg"
+         alt="Discord" />
+  </a>
+</p>
+
+<h3>Xarch Labs</h3>
+
+<p>
+  <a href="https://xarchlabs.com" target="_blank">
+    https://xarchlabs.com
   </a>
 </p>
 
