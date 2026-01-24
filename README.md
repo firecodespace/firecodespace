@@ -38,7 +38,7 @@
 <!-- LEFT: METRICS -->
 
 <div style="flex:1; min-width:320px;">
-  <img width="100%" src="https://github.com/firecodespace/firecodespace/blob/main/github-metrics.svg" alt="GitHub Metrics" />
+  <img width="100%" src="https://raw.githubusercontent.com/firecodespace/firecodespace/main/github-metrics.svg" />
 </div>
 
 <!-- RIGHT: ABOUT -->
