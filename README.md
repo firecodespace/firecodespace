@@ -54,14 +54,14 @@
          alt="GitHub" />
   </a>
 
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank">
+  <a href="https://www.linkedin.com/in/yashbendersh/" target="_blank">
     <img height="32"
          src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/linkedin.svg"
          alt="LinkedIn" />
   </a>
 
 
-  <a href="https://discord.com/users/YOUR_DISCORD_ID" target="_blank">
+  <a href="https://discord.gg/qNDPsAhC9" target="_blank">
     <img height="32"
          src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/discord.svg"
          alt="Discord" />
