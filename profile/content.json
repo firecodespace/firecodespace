@@ -47,22 +47,18 @@
     ],
     "columns": [
       {
-        "label": "Who",
         "text": "AI R&D engineer and founder of Xarch Labs. Computer science at Amity University, Noida, and founder of 42X007, a club for people who would rather ship than talk."
       },
       {
-        "label": "Building",
         "text": "Mint, an offline AI memory that organizes itself and decides what stays private. Before it: a solar planner, a planet hunter and a robot arm that takes orders in plain English."
       },
       {
-        "label": "What drives me",
         "text": "Understanding things by building them. Models that are honest about what they know, and software people use after the demo. Away from the keyboard: piano and cars."
       }
     ]
   },
   "featured": {
     "slug": "mint",
-    "kicker": "Featured  ·  Currently building",
     "title": "Mint",
     "subtitle": "Offline-first AI memory for the edge",
     "text": "Remembers what you tell it, sorts knowledge into subjects on its own, answers in milliseconds without a network, and syncs with the cloud only what it decides may leave the device.",
@@ -87,7 +83,6 @@
     {
       "slug": "homesol",
       "image": "assets/img/homesol.jpg",
-      "kicker": "Climate  ·  Agents on AWS",
       "title": "homesol",
       "text": "Tap a roof and get the whole solar decision: panel layout, a year of shadows traced to their causes, cost after subsidy and payback. Claude explains; plain code does the math.",
       "metrics": [
@@ -106,7 +101,6 @@
     {
       "slug": "prismbot",
       "image": "assets/img/prismbot.jpg",
-      "kicker": "On-device AI  ·  Samsung PRISM",
       "title": "PrismBot",
       "text": "An Android overlay assistant that runs LLaMA fully on the phone. Role adapters for study, code, travel and wellness, fine-tuned with LoRA while the device idles or charges.",
       "metrics": [
@@ -125,7 +119,6 @@
     {
       "slug": "duality",
       "image": "@arm",
-      "kicker": "Robotics  ·  LLM planning",
       "title": "Duality UR3 Arm",
       "text": "Plain-English tasks become robot motion. Gemini plans, eleven tools drive a UR3 arm in ROS 2 and FalconSim, and fallbacks keep every run from crashing.",
       "metrics": [
@@ -144,7 +137,6 @@
     {
       "slug": "monolith",
       "image": "assets/img/monolith.jpg",
-      "kicker": "Product  ·  Chrome extension",
       "title": "Monolith",
       "text": "A calm New Tab: a liquid-glass clock over a photo and your week from Google Calendar along the bottom. No servers, no analytics, and it works offline.",
       "metrics": [
@@ -191,7 +183,6 @@
     {
       "slug": "exotessp",
       "figure": "assets/img/exotessp.jpg",
-      "kicker": "Research  ·  Astrophysics × ML  ·  2026",
       "title": "EXOTESSP",
       "subtitle": "Finding exoplanets in noisy TESS light curves",
       "abstract": "A physics-informed pipeline that cleans raw space-telescope light curves, finds periodic dips, tells planets from eclipsing binaries and blends, and fits each transit with Bayesian uncertainty. It trains on signals injected into real noise, so it needs no labelled set.",
@@ -215,7 +206,6 @@
     {
       "slug": "coresum",
       "figure": "@f1",
-      "kicker": "Research  ·  Video understanding  ·  2026",
       "title": "CORE-Sum",
       "subtitle": "Coherent video summaries  ·  DTU × Amity",
       "abstract": "A multi-stage summarizer: adaptive sampling, VideoMAE, DINOv2 and CLIP features, LLM reasoning over intervals, and a Frame Coherence Graph that keeps consecutive frames connected. A Ridge importance scorer trained on ~6,300 real CLIP-text pairs replaced a heuristic, LLM-based one.",
@@ -293,7 +283,6 @@
     {
       "slug": "memory",
       "figure": "@bars",
-      "kicker": "Research  ·  AI memory  ·  2026",
       "title": "What does it mean for an AI to remember?",
       "subtitle": "Memory as retrieval, not weights",
       "abstract": "Most assistant memory is storage plus selective recall into context. I tested what that takes on Mint's engine: 20 graded questions built around real failure modes, 150 hard distractors, and labelled cases for privacy, versions and capture.",
@@ -498,6 +487,5 @@
     "CSS",
     "SCSS"
   ],
-  "stack_icons": "py,ts,rust,cpp,react,nextjs,tauri,fastapi,pytorch,tensorflow,opencv,ros,aws,docker,postgres,linux,git,solidity",
-  "milestones_intro": "Every number below comes from a run, a test suite or a judged result, with a link to where it can be checked."
+  "stack_icons": "py,ts,rust,cpp,react,nextjs,tauri,fastapi,pytorch,tensorflow,opencv,ros,aws,docker,postgres,linux,git,solidity"
 }

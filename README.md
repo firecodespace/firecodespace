@@ -8,48 +8,46 @@
 
 <br>
 
-<img src="assets/generated/section-01.svg?v=0eb3be5c" alt="About" width="100%">
+<img src="assets/generated/section-01.svg?v=10038fe6" alt="About" width="100%">
 
-<img src="assets/generated/intro.svg?v=d0ef7621" alt="About Yash" width="100%">
-
-<br>
-
-<img src="assets/generated/section-02.svg?v=6ead8000" alt="Projects" width="100%">
-
-<a href="https://github.com/firecodespace/mint"><img src="assets/generated/project-featured.svg?v=0f21f183" alt="Mint: Offline-first AI memory for the edge" width="100%"></a>
-
-<p>
-<a href="https://github.com/firecodespace/homesol"><img src="assets/generated/project-homesol.svg?v=42a3a1ba" alt="homesol" width="49%"></a>
-<a href="https://github.com/firecodespace/ai-challenge-submission-42X007"><img src="assets/generated/project-prismbot.svg?v=5e4e3ba7" alt="PrismBot" width="49%"></a>
-</p>
-
-<p>
-<a href="https://github.com/firecodespace/42X007-Duality-Robotic-Arm"><img src="assets/generated/project-duality.svg?v=4dc07dfc" alt="Duality UR3 Arm" width="49%"></a>
-<a href="https://github.com/firecodespace/monolith"><img src="assets/generated/project-monolith.svg?v=bf2128b5" alt="Monolith" width="49%"></a>
-</p>
-
-<p>
-<a href="https://github.com/firecodespace/42X007-GDG-EurekaHacks"><img src="assets/generated/also-0.svg?v=876c6f66" alt="HackFlix" width="49%"></a>
-<a href="https://github.com/firecodespace/Gladiator-Arena"><img src="assets/generated/also-1.svg?v=95d5025f" alt="Gladiator Arena" width="49%"></a>
-<a href="https://github.com/firecodespace/NexusAI"><img src="assets/generated/also-2.svg?v=f7255ae8" alt="NexusAI" width="49%"></a>
-<a href="https://github.com/firecodespace/xfactory"><img src="assets/generated/also-3.svg?v=5075cd01" alt="xFactory" width="49%"></a>
-</p>
+<img src="assets/generated/intro.svg?v=677998cd" alt="About Yash" width="100%">
 
 <br>
 
-<img src="assets/generated/section-03.svg?v=7ca59af3" alt="Research" width="100%">
+<img src="assets/generated/section-02.svg?v=58b20366" alt="Projects" width="100%">
 
-<a href="https://github.com/firecodespace/exotessp"><img src="assets/generated/research-exotessp.svg?v=3228004a" alt="EXOTESSP" width="100%"></a>
+<a href="https://github.com/firecodespace/mint"><img src="assets/generated/project-featured.svg?v=6301fa52" alt="Mint: Offline-first AI memory for the edge" width="100%"></a>
 
-<a href="https://www.yashbendersh.com/research"><img src="assets/generated/research-coresum.svg?v=f32daafb" alt="CORE-Sum" width="100%"></a>
+<p>
+<a href="https://github.com/firecodespace/homesol"><img src="assets/generated/project-homesol.svg?v=6d86a631" alt="homesol" width="49%"></a>
+<a href="https://github.com/firecodespace/ai-challenge-submission-42X007"><img src="assets/generated/project-prismbot.svg?v=9aea577e" alt="PrismBot" width="49%"></a>
+</p>
 
-<a href="https://www.yashbendersh.com/blog/c579vtf9"><img src="assets/generated/research-memory.svg?v=ec29711c" alt="What does it mean for an AI to remember?" width="100%"></a>
+<p>
+<a href="https://github.com/firecodespace/42X007-Duality-Robotic-Arm"><img src="assets/generated/project-duality.svg?v=cb29a0a4" alt="Duality UR3 Arm" width="49%"></a>
+<a href="https://github.com/firecodespace/monolith"><img src="assets/generated/project-monolith.svg?v=353f245c" alt="Monolith" width="49%"></a>
+</p>
+
+<p>
+<a href="https://github.com/firecodespace/42X007-GDG-EurekaHacks"><img src="assets/generated/also-0.svg?v=3a35c08c" alt="HackFlix" width="49%"></a>
+<a href="https://github.com/firecodespace/Gladiator-Arena"><img src="assets/generated/also-1.svg?v=e0c25dd8" alt="Gladiator Arena" width="49%"></a>
+<a href="https://github.com/firecodespace/NexusAI"><img src="assets/generated/also-2.svg?v=fb91b55a" alt="NexusAI" width="49%"></a>
+<a href="https://github.com/firecodespace/xfactory"><img src="assets/generated/also-3.svg?v=66a99835" alt="xFactory" width="49%"></a>
+</p>
 
 <br>
 
-<img src="assets/generated/section-04.svg?v=8aee1492" alt="Milestones" width="100%">
+<img src="assets/generated/section-03.svg?v=3b776443" alt="Research" width="100%">
 
-<p><sub>Every number below comes from a run, a test suite or a judged result, with a link to where it can be checked.</sub></p>
+<a href="https://github.com/firecodespace/exotessp"><img src="assets/generated/research-exotessp.svg?v=83c59725" alt="EXOTESSP" width="100%"></a>
+
+<a href="https://www.yashbendersh.com/research"><img src="assets/generated/research-coresum.svg?v=1d3571a6" alt="CORE-Sum" width="100%"></a>
+
+<a href="https://www.yashbendersh.com/blog/c579vtf9"><img src="assets/generated/research-memory.svg?v=0d7eddda" alt="What does it mean for an AI to remember?" width="100%"></a>
+
+<br>
+
+<img src="assets/generated/section-04.svg?v=b3a76a19" alt="Milestones" width="100%">
 
 <table>
 <thead><tr><th width="180" align="left">Result</th><th align="left">What I built and measured</th></tr></thead>
@@ -113,14 +111,14 @@
 
 <br>
 
-<img src="assets/generated/section-05.svg?v=72137161" alt="Stack" width="100%">
+<img src="assets/generated/section-05.svg?v=3a72be21" alt="Stack" width="100%">
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=py,ts,rust,cpp,react,nextjs,tauri,fastapi,pytorch,tensorflow,opencv,ros,aws,docker,postgres,linux,git,solidity&theme=dark&perline=9" alt="Tech stack">
 </p>
 
-<img src="assets/generated/languages.svg?v=39519e05" alt="Languages" width="100%">
+<img src="assets/generated/languages.svg?v=a1306d00" alt="Languages" width="100%">
 
 <br>
 
-<img src="assets/generated/footer.svg?v=b71a6423" alt="Endure. Work. Win." width="100%">
+<img src="assets/generated/footer.svg?v=17918cf0" alt="Endure. Work. Win." width="100%">

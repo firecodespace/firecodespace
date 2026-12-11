@@ -103,10 +103,6 @@ def para(x, y, lines, size, lh, fill=SOFT, mono=False):
     return "".join(T(x, y + i * lh, ln, size, fill, mono=mono) for i, ln in enumerate(lines))
 
 
-def kicker(x, y, s, fill=PERI, size=11):
-    return T(x, y, s.upper(), size, fill, 500, mono=True, ls=2)
-
-
 def svg(w, h, body, label, defs=""):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -345,10 +341,9 @@ def pill(label):
             f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2}" fill="{INK}" stroke="{LINE}"/>{body}</svg>'), w
 
 
-def section(num, title, note):
+def section(num, title):
     h = 58
-    b = (T(26, 36, num, 13, PERI, 500, mono=True, ls=1) + T(62, 37, title, 19, PAPER, 650, ls=-0.2)
-         + T(W - 26, 36, note.upper(), 10, MUTED, mono=True, ls=1.6, anchor="end"))
+    b = T(26, 36, num, 13, PERI, 500, mono=True, ls=1) + T(62, 37, title, 19, PAPER, 650, ls=-0.2)
     return svg(W, h, b, f"{num} {title}")
 
 
@@ -372,12 +367,10 @@ def intro(c):
     deepest = 0
     for i, col in enumerate(it["columns"]):
         cx = pad + i * (cw + gap)
-        b.append(T(cx, top + 38, f"0{i + 1}", 11, PERI, 500, mono=True))
-        b.append(T(cx + 28, top + 38, col["label"].upper(), 11, MUTED, 500, mono=True, ls=2))
         lines = wrap(col["text"], cw, 14.5)
-        b.append(para(cx, top + 68, lines, 14.5, 23))
-        deepest = max(deepest, top + 68 + (len(lines) - 1) * 23)
-    h = round(deepest + 38)
+        b.append(para(cx, top + 40, lines, 14.5, 23))
+        deepest = max(deepest, top + 40 + (len(lines) - 1) * 23)
+    h = round(deepest + 36)
     return svg(W, h, "".join(b), "About: " + " ".join(col["text"] for col in it["columns"]))
 
 
@@ -440,12 +433,11 @@ def featured(c):
     tw = W - x - 34
     b = [f'<g>{mint_art(art_w, h)}</g>',
          f'<line x1="{art_w}" x2="{art_w}" y1="0" y2="{h}" stroke="{LINE}"/>',
-         kicker(x, 50, f["kicker"]),
-         T(x - 2, 96, f["title"], 42, PAPER, 700, ls=-1.2),
-         T(x, 124, f["subtitle"], 16, PERI_MID, 500)]
+         T(x - 2, 80, f["title"], 42, PAPER, 700, ls=-1.2),
+         T(x, 110, f["subtitle"], 16, PERI_MID, 500)]
     lines = wrap(f["text"], tw, 14.5)
-    b.append(para(x, 160, lines, 14.5, 23))
-    my = 160 + len(lines) * 23 + 30
+    b.append(para(x, 148, lines, 14.5, 23))
+    my = 148 + len(lines) * 23 + 36
     b.append(metric_row(x, my, f["metrics"], tw / 3))
     b.append(hline(x, W - 34, h - 50))
     b.append(T(x, h - 24, f["stack"], 11.5, MUTED, mono=True))
@@ -486,7 +478,7 @@ def arm_art(w, h):
 
 
 def project_card(p):
-    w, h = HALF, 500
+    w, h = HALF, 480
     ih = 220
     pad = 26
     b = []
@@ -495,12 +487,11 @@ def project_card(p):
     else:
         b.append(image(0, 0, w, ih, p["image"]))
     b.append(f'<rect y="{ih - 70}" width="{w}" height="71" fill="url(#fade)"/>')
-    b.append(kicker(pad, ih + 32, p["kicker"], size=10.5))
-    b.append(T(pad - 1, ih + 66, p["title"], 25, PAPER, 700, ls=-0.6))
+    b.append(T(pad - 1, ih + 46, p["title"], 25, PAPER, 700, ls=-0.6))
     lines = wrap(p["text"], w - 2 * pad, 14)
     if len(lines) > 3:
         print(f'warning: {p["title"]} text runs to {len(lines)} lines; 3 fit', file=sys.stderr)
-    b.append(para(pad, ih + 96, lines, 14, 21.5))
+    b.append(para(pad, ih + 78, lines, 14, 21.5))
     b.append(metric_row(pad, h - 92, p["metrics"], (w - 2 * pad) / 2, vsize=22))
     b.append(hline(pad, w - pad, h - 46))
     b.append(T(pad, h - 20, p["stack"], 11, MUTED, mono=True))
@@ -512,17 +503,15 @@ def project_card(p):
 
 def mini_card(a, i):
     w, h = HALF, 100
-    b = [T(24, 40, f"0{i}", 11, PERI, 500, mono=True),
-         T(52, 41, a["title"], 17, PAPER, 650, ls=-0.3),
+    b = [T(24, 40, a["title"], 17, PAPER, 650, ls=-0.3),
          arrow(w - 22, 40, MUTED, 14),
-         T(52, 64, a["text"], 13, SOFT),
-         T(52, 84, a["stack"].upper(), 9.5, MUTED, mono=True, ls=1.2)]
+         T(24, 64, a["text"], 13, SOFT),
+         T(24, 84, a["stack"], 11, MUTED, mono=True)]
     return svg(w, h, "".join(b), f'{a["title"]}: {a["text"]}')
 
 
 def bars_figure(x, y, w, bars, step=46):
-    out = [T(x, y, "BEFORE → AFTER", 9.5, MUTED, mono=True, ls=1.4),
-           f'<rect x="{x + w - 128}" y="{y - 8}" width="9" height="9" rx="2" fill="#2A3346"/>',
+    out = [f'<rect x="{x + w - 128}" y="{y - 8}" width="9" height="9" rx="2" fill="#2A3346"/>',
            T(x + w - 114, y, "ORIGINAL", 9.5, MUTED, mono=True, ls=1),
            f'<rect x="{x + w - 52}" y="{y - 8}" width="9" height="9" rx="2" fill="{PERI}"/>',
            T(x + w - 38, y, "MINT", 9.5, MUTED, mono=True, ls=1)]
@@ -547,11 +536,11 @@ def research_card(r):
     fig_w = 360
     fx = W - pad - fig_w
     tw = fx - pad - 34
-    b = [kicker(pad, 50, r["kicker"], size=10.5)]
+    b = []
     tl = wrap(r["title"], tw, 26)
     for i, ln in enumerate(tl):
-        b.append(T(pad - 1, 90 + i * 32, ln, 26, PAPER, 700, ls=-0.7))
-    y = 90 + (len(tl) - 1) * 32 + 28
+        b.append(T(pad - 1, 74 + i * 32, ln, 26, PAPER, 700, ls=-0.7))
+    y = 74 + (len(tl) - 1) * 32 + 28
     b.append(T(pad, y, r["subtitle"], 15, PERI_MID, 500))
     lines = wrap(r["abstract"], tw, 13.8)
     b.append(para(pad, y + 34, lines, 13.8, 21.5))
@@ -559,7 +548,7 @@ def research_card(r):
     if r.get("metrics"):
         b.append(metric_row(pad, y + 10, r["metrics"], tw / len(r["metrics"]), vsize=23))
         y += 58
-    h = round(max(y + 54, 380))
+    h = round(max(y + 54, 360))
     b.append(hline(pad, W - pad, h - 46))
     b.append(T(pad, h - 20, r["note"], 11, MUTED, mono=True))
     b.append(arrow(W - pad, h - 18))
@@ -580,7 +569,7 @@ def f1_figure(x, y, w, h, r):
     """Per-video F1, sorted, with the run mean and the target the research is chasing."""
     vals, mean, target = r["f1"], r["f1_mean"], r["f1_target"]
     top = 0.45
-    out = [T(x, y, f"F1 PER VIDEO · TVSUM · {len(vals)} VIDEOS", 9.5, MUTED, mono=True, ls=1.4)]
+    out = [T(x, y, f"F1 per video, {len(vals)} TVSum videos", 12, SOFT)]
     cy, ch = y + 22, h - 58
     base = cy + ch
     step = w / len(vals)
@@ -628,22 +617,21 @@ def languages(s, hidden):
     if rest > 0:
         top.append(("Other", rest))
     pad = 30
-    h = 128
-    note = "by bytes of code" if s.get("languages_exact") else "by repository size"
-    b = [kicker(pad, 42, "Languages"), T(W - pad, 42, f"{note} · own public repos".upper(), 9.5, MUTED, mono=True, ls=1.4, anchor="end")]
+    h = 92
+    b = []
     bw = W - 2 * pad
     x = pad
     segs = []
     for i, (name, v) in enumerate(top):
         sw = bw * v / total
-        segs.append(f'<rect x="{x:.1f}" y="60" width="{max(sw - 2, 1):.1f}" height="10" fill="{LANG_RAMP[min(i, 7)]}"/>')
+        segs.append(f'<rect x="{x:.1f}" y="30" width="{max(sw - 2, 1):.1f}" height="10" fill="{LANG_RAMP[min(i, 7)]}"/>')
         x += sw
-    b.append(f'<clipPath id="bar"><rect x="{pad}" y="60" width="{bw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">{"".join(segs)}</g>')
+    b.append(f'<clipPath id="bar"><rect x="{pad}" y="30" width="{bw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">{"".join(segs)}</g>')
     lx = pad
     for i, (name, v) in enumerate(top):
         label = f"{name} {100 * v / total:.1f}%"
-        b.append(f'<rect x="{lx}" y="90" width="9" height="9" rx="2" fill="{LANG_RAMP[min(i, 7)]}"/>')
-        b.append(T(lx + 15, 99, label, 11.5, SOFT, mono=True))
+        b.append(f'<rect x="{lx}" y="60" width="9" height="9" rx="2" fill="{LANG_RAMP[min(i, 7)]}"/>')
+        b.append(T(lx + 15, 69, label, 11.5, SOFT, mono=True))
         lx += 15 + text_width(label, 11.5, True) + 22
     return svg(W, h, "".join(b), "Languages: " + ", ".join(f"{n} {100 * v / total:.0f}%" for n, v in top))
 
@@ -652,7 +640,7 @@ def footer(c, s):
     p = c["person"]
     h = 96
     b = [T(W / 2, 46, p["motto"], 20, PAPER, 600, anchor="middle", ls=-0.2),
-         T(W / 2, 70, f'{p["motto_en"]}   ·   refreshed {s.get("updated", "")}'.upper(), 9.5, MUTED, mono=True, ls=1.6, anchor="middle")]
+         T(W / 2, 70, p["motto_en"], 13, MUTED, anchor="middle")]
     return svg(W, h, "".join(b), f'{p["motto"]} ({p["motto_en"]})')
 
 
@@ -681,16 +669,16 @@ def build(offline=False):
     md.append("&nbsp;".join(pills))
     md.append("</div>\n")
 
-    def sec(n, title, note):
+    def sec(n, title):
         md.append("<br>\n")
-        md.append(img(write(f"section-{n}.svg", section(n, title, note)), title, "100%"))
+        md.append(img(write(f"section-{n}.svg", section(n, title)), title, "100%"))
         md.append("")
 
-    sec("01", "About", "who · what · why")
+    sec("01", "About")
     md.append(img(write("intro.svg", intro(c)), "About Yash", "100%"))
     md.append("")
 
-    sec("02", "Projects", "selected work")
+    sec("02", "Projects")
     f = c["featured"]
     md.append(img(write("project-featured.svg", featured(c)), f'{f["title"]}: {f["subtitle"]}', "100%", f["url"]))
     md.append("")
@@ -702,18 +690,18 @@ def build(offline=False):
     md.append("<p>\n" + "\n".join(
         img(write(f"also-{i}.svg", mini_card(a, i + 1)), a["title"], "49%", a["url"]) for i, a in enumerate(also)) + "\n</p>\n")
 
-    sec("03", "Research", "questions i'm chasing")
+    sec("03", "Research")
     for r in c["research"]:
         md.append(img(write(f'research-{r["slug"]}.svg', research_card(r)), r["title"], "100%", r["url"]))
         md.append("")
 
-    sec("04", "Milestones", "results with evidence")
+    sec("04", "Milestones")
     if c.get("milestones_intro"):
         md.append(f'<p><sub>{esc(c["milestones_intro"])}</sub></p>\n')
     md.append(milestones_table(c))
     md.append("")
 
-    sec("05", "Stack", "tools i reach for")
+    sec("05", "Stack")
     md.append('<p align="center">')
     md.append(f'  <img src="https://skillicons.dev/icons?i={c["stack_icons"]}&theme=dark&perline=9" alt="Tech stack">')
     md.append("</p>\n")
