@@ -8,6 +8,12 @@
     "motto": "Терпи. Работай. Побеждай.",
     "motto_en": "Endure. Work. Win."
   },
+  "banner_stats": [
+    "contributions",
+    "longest_streak",
+    "commits",
+    "outside_repos"
+  ],
   "links": [
     {
       "label": "yashbendersh.com",
@@ -23,7 +29,7 @@
     },
     {
       "label": "X",
-      "url": "https://x.com/yashbendresh"
+      "url": "https://x.com/firecodespace"
     },
     {
       "label": "YouTube",

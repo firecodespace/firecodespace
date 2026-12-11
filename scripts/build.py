@@ -219,6 +219,47 @@ def repos_rest(user):
             "stars": sum(r["stargazers_count"] for r in own), "languages": langs, "languages_exact": False}
 
 
+def search_count(kind, q, token):
+    url = f"https://api.github.com/search/{kind}?q={q}&per_page=100"
+    return json.loads(http(url, token))
+
+
+def activity(user, token):
+    """Public pull requests, commits and outside repos, from GitHub search (real counts)."""
+    prs = search_count("issues", f"author:{user}+type:pr", token)
+    merged = search_count("issues", f"author:{user}+type:pr+is:merged", token)
+    commits = search_count("commits", f"author:{user}", token)
+    ext_commits = search_count("commits", f"author:{user}+-user:{user}", token)
+    ext_prs = search_count("issues", f"author:{user}+type:pr+-user:{user}", token)
+    outside = {i["repository"]["full_name"] for i in ext_commits["items"]}
+    outside |= {i["repository_url"].split("/repos/")[1] for i in ext_prs["items"]}
+    return {
+        "pull_requests": prs["total_count"],
+        "merged_prs": merged["total_count"],
+        "commits": commits["total_count"],
+        "outside_commits": ext_commits["total_count"],
+        "outside_repos": len(outside),
+        "outside_repo_names": sorted(outside),
+    }
+
+
+# Banner cells: content.json "banner_stats" picks four of these keys.
+BANNER_STATS = {
+    "contributions": ("{:,}", "contributions"),
+    "longest_streak": ("{} d", "longest streak"),
+    "current_streak": ("{} d", "current streak"),
+    "active_days": ("{}", "active days"),
+    "commits": ("{:,}", "public commits"),
+    "pull_requests": ("{}", "pull requests"),
+    "merged_prs": ("{}", "merged prs"),
+    "outside_repos": ("{}", "open-source repos"),
+    "outside_commits": ("{}", "open-source commits"),
+    "repos": ("{}", "public repos"),
+    "stars": ("{}", "stars earned"),
+    "followers": ("{}", "followers"),
+}
+
+
 def load_stats(user, offline):
     cached = json.loads(STATS.read_text()) if STATS.exists() else {}
     if offline:
@@ -229,6 +270,10 @@ def load_stats(user, offline):
         stats.update(contributions(user))
     except Exception as e:  # keep yesterday's numbers rather than fail
         print("contributions: using cache:", e, file=sys.stderr)
+    try:
+        stats.update(activity(user, token))
+    except Exception as e:
+        print("activity: using cache:", e, file=sys.stderr)
     try:
         stats.update(repos_graphql(user, token) if token else repos_rest(user))
     except Exception as e:
@@ -270,12 +315,8 @@ def banner(c, s):
     b.append(f'<rect x="{x + tw + 4:.0f}" y="183" width="9" height="17" fill="{PERI}">'
              '<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
     b.append(hline(x, W - 32, 224))
-    cells = [
-        (f'{s.get("contributions", 0):,}', "contributions"),
-        (f'{s.get("active_days", 0)}', "active days"),
-        (f'{s.get("longest_streak", 0)} d', "longest streak"),
-        (f'{s.get("repos", 0)}', "public repos"),
-    ]
+    keys = c.get("banner_stats", ["contributions", "longest_streak", "commits", "outside_repos"])
+    cells = [(BANNER_STATS[k][0].format(s.get(k, 0)), BANNER_STATS[k][1]) for k in keys[:4]]
     cw = (W - 32 - x) / 4
     for i, (v, lab) in enumerate(cells):
         cx = x + i * cw

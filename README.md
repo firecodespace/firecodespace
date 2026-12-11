@@ -3,7 +3,7 @@
 <div align="center">
 <a href="https://github.com/firecodespace"><img src="assets/generated/banner.svg" alt="Yash Bendersh, AI R&amp;D  ·  Founder, Xarch Labs" width="100%"></a>
 <br><br>
-<a href="https://www.yashbendersh.com"><img src="assets/generated/link-0.svg" alt="yashbendersh.com" height="34"></a>&nbsp;<a href="https://xarchlabs.com"><img src="assets/generated/link-1.svg" alt="xarchlabs.com" height="34"></a>&nbsp;<a href="https://www.linkedin.com/in/yash-bendersh-8a804a227/"><img src="assets/generated/link-2.svg" alt="LinkedIn" height="34"></a>&nbsp;<a href="https://x.com/yashbendresh"><img src="assets/generated/link-3.svg" alt="X" height="34"></a>&nbsp;<a href="https://www.youtube.com/@firecodespace"><img src="assets/generated/link-4.svg" alt="YouTube" height="34"></a>&nbsp;<a href="mailto:hello@xarchlabs.com"><img src="assets/generated/link-5.svg" alt="hello@xarchlabs.com" height="34"></a>
+<a href="https://www.yashbendersh.com"><img src="assets/generated/link-0.svg" alt="yashbendersh.com" height="34"></a>&nbsp;<a href="https://xarchlabs.com"><img src="assets/generated/link-1.svg" alt="xarchlabs.com" height="34"></a>&nbsp;<a href="https://www.linkedin.com/in/yash-bendersh-8a804a227/"><img src="assets/generated/link-2.svg" alt="LinkedIn" height="34"></a>&nbsp;<a href="https://x.com/firecodespace"><img src="assets/generated/link-3.svg" alt="X" height="34"></a>&nbsp;<a href="https://www.youtube.com/@firecodespace"><img src="assets/generated/link-4.svg" alt="YouTube" height="34"></a>&nbsp;<a href="mailto:hello@xarchlabs.com"><img src="assets/generated/link-5.svg" alt="hello@xarchlabs.com" height="34"></a>
 </div>
 
 <br>
