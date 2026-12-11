@@ -41,19 +41,75 @@
 
 <a href="https://github.com/firecodespace/exotessp"><img src="assets/generated/research-exotessp.svg" alt="EXOTESSP" width="100%"></a>
 
+<a href="https://www.yashbendersh.com/research"><img src="assets/generated/research-coresum.svg" alt="CORE-Sum" width="100%"></a>
+
 <a href="https://www.yashbendersh.com/blog/c579vtf9"><img src="assets/generated/research-memory.svg" alt="What does it mean for an AI to remember?" width="100%"></a>
 
 <br>
 
 <img src="assets/generated/section-04.svg" alt="Milestones" width="100%">
 
-<a href="https://github.com/firecodespace/mint#6-benchmarks-and-tests"><img src="assets/generated/milestone-0.svg" alt="Oct 2026: Mint retrieval benchmark" width="100%"></a>
-<a href="https://www.yashbendersh.com/blog/h7ttvpjf"><img src="assets/generated/milestone-1.svg" alt="Oct 2026: homesol goes live on AWS" width="100%"></a>
-<a href="https://www.yashbendersh.com/about"><img src="assets/generated/milestone-2.svg" alt="Oct 2026: Environmental Hacks, DTU" width="100%"></a>
-<a href="https://github.com/firecodespace/exotessp"><img src="assets/generated/milestone-3.svg" alt="Jun 2026: EXOTESSP on a full TESS sector" width="100%"></a>
-<a href="https://github.com/firecodespace/42X007-Duality-Robotic-Arm"><img src="assets/generated/milestone-4.svg" alt="Feb 2026: LLM-controlled UR3 robotic arm" width="100%"></a>
-<a href="https://samsung-prism-frontend.vercel.app/chatbot"><img src="assets/generated/milestone-5.svg" alt="Sep 2025: Samsung PRISM AI challenge" width="100%"></a>
-<a href="https://www.yashbendersh.com/about"><img src="assets/generated/milestone-6.svg" alt="Jan 2024: Founded 42X007" width="100%"></a>
+<p><sub>Every number below comes from a run, a test suite or a judged result, with a link to where it can be checked.</sub></p>
+
+<table>
+<thead><tr><th width="252" align="left">Result</th><th align="left">What I built and measured</th></tr></thead>
+<tbody>
+<tr>
+<td width="252"><img src="assets/generated/milestone-0.svg" alt="1.00 top-1 hit rate" width="248"></td>
+<td><b>Mint</b><br>
+Retrieval over a labelled corpus with <b>20 graded questions</b> built around real failure modes. Top-1 hit rate <b>0.50 → 1.00</b>, MRR <b>0.66 → 1.00</b>, <b>5.2 ms</b> median latency on device, and still <b>1.00</b> with <b>150 hard distractors</b> added.<br>
+<sub><a href="https://github.com/firecodespace/mint#6-benchmarks-and-tests">Benchmark &amp; method&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-1.svg" alt="44/44 privacy decisions" width="248"></td>
+<td><b>Mint sync</b><br>
+The sync policy decides what may leave the device: precision and recall <b>1.000</b> on <b>44 labelled cases</b>, and <b>7 of 7</b> two-device scenarios passed against a real Qdrant Server.<br>
+<sub><a href="https://github.com/firecodespace/mint#6-benchmarks-and-tests">Test cases&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-2.svg" alt="~1 min tap to full plan" width="248"></td>
+<td><b>homesol</b><br>
+A complete rooftop solar plan from one tap: site model at <b>0.25 m</b> from Google&#x27;s 3D survey, shadows simulated <b>every half hour for a year</b>, cost and payback after subsidy. Every number comes from deterministic code. Live on AWS.<br>
+<sub><a href="https://www.yashbendersh.com/blog/h7ttvpjf">Write-up&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=QwJxYxqNJF4">3-min demo&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-3.svg" alt="25/30 judged score" width="248"></td>
+<td><b>Environmental Hacks, DTU</b><br>
+Scored <b>25 out of 30</b> from the judges at Delhi Technological University&#x27;s environmental hackathon.<br>
+<sub><a href="https://www.yashbendersh.com/about">About&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-4.svg" alt="0.307 mean F1 · TVSum" width="248"></td>
+<td><b>CORE-Sum</b><br>
+Multi-stage video summarization evaluated on <b>50 TVSum videos</b>, fully local. Mean F1 <b>0.307</b> against a <b>0.317</b> target, <b>81.5%</b> interval coverage, <b>96.8%</b> of <b>996</b> LLM calls parsed. Research with DTU × Amity, still improving.<br>
+<sub><a href="https://www.yashbendersh.com/research">Research&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-5.svg" alt="27/36 confirmed planets" width="248"></td>
+<td><b>EXOTESSP</b><br>
+A full TESS sector of <b>15,630 stars</b>: <b>2,542</b> transit signals, <b>839</b> candidates fitted with MCMC uncertainty, <b>27 of 36</b> NASA-confirmed planets recovered without a labelled training set. TIC 238176110&#x27;s period matched ExoFOP at <b>2.79858 d</b>.<br>
+<sub><a href="https://github.com/firecodespace/exotessp">Results &amp; figures&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-6.svg" alt="6 tasks from plain English" width="248"></td>
+<td><b>Duality UR3 arm</b><br>
+Gemini turns natural-language instructions into plans over <b>11 robot tools</b>, run on a UR3 arm in ROS 2 and FalconSim across <b>6 tasks</b> from pick-and-place to adaptive placement, with retries and fallbacks.<br>
+<sub><a href="https://github.com/firecodespace/42X007-Duality-Robotic-Arm">Repository&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-7.svg" alt="Founder &amp; CEO, Xarch Labs" width="248"></td>
+<td><b>Xarch Labs</b><br>
+Started a lab for AI products across agentic systems, developer tools and AI-native computing. First up: a beta agent-workflow debugger, shaped with developers giving constant feedback.<br>
+<sub><a href="https://xarchlabs.com">xarchlabs.com&nbsp;↗</a></sub></td>
+</tr>
+<tr>
+<td width="252"><img src="assets/generated/milestone-8.svg" alt="42X007 club, founded" width="248"></td>
+<td><b>42X007</b><br>
+A tech and innovation club for ambitious builds and emerging technology. Its teams shipped HackFlix, PrismBot and the UR3 arm.<br>
+<sub><a href="https://www.yashbendersh.com/about">About&nbsp;↗</a></sub></td>
+</tr>
+</tbody>
+</table>
 
 <br>
 

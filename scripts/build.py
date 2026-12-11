@@ -519,31 +519,102 @@ def research_card(r):
     b.append(f'<rect x="{fx}" y="{fy}" width="{fig_w}" height="{fh}" rx="12" fill="{INK}" stroke="{LINE}"/>')
     if r["figure"] == "@bars":
         b.append(bars_figure(fx + 22, fy + 34, fig_w - 44, r["bars"], step=(fh - 80) / len(r["bars"])))
+    elif r["figure"] == "@f1":
+        b.append(f1_figure(fx + 22, fy + 34, fig_w - 44, fh - 34, r))
     else:
         b.append(f'<clipPath id="fig"><rect x="{fx + 1}" y="{fy + 1}" width="{fig_w - 2}" height="{fh - 2}" rx="11"/></clipPath>')
         b.append(f'<g clip-path="url(#fig)">{image(fx, fy, fig_w, fh, r["figure"])}</g>')
     return svg(W, h, "".join(b), f'{r["title"]}: {r["abstract"]}')
 
 
-def milestone_row(m, first, last):
-    h = 92
-    rail = 128
-    b = [kicker(30, 41, m["month"], size=11),
-         T(29, 68, m["year"], 22, PAPER, 600, ls=-0.4)]
-    top = 0 if not first else 46
-    bot = h if not last else 46
-    b.append(f'<line x1="{rail}" x2="{rail}" y1="{top}" y2="{bot}" stroke="{PERI_DEEP}" stroke-dasharray="2 4"/>')
-    if m.get("highlight"):
-        b.append(f'<circle cx="{rail}" cy="46" r="13" fill="{PERI}" fill-opacity=".12"/>'
-                 f'<circle cx="{rail}" cy="46" r="6" fill="{PERI}"/>')
+def f1_figure(x, y, w, h, r):
+    """Per-video F1, sorted, with the run mean and the target the research is chasing."""
+    vals, mean, target = r["f1"], r["f1_mean"], r["f1_target"]
+    top = 0.45
+    out = [T(x, y, f"F1 PER VIDEO · TVSUM · {len(vals)} VIDEOS", 9.5, MUTED, mono=True, ls=1.4)]
+    cy, ch = y + 22, h - 58
+    base = cy + ch
+    step = w / len(vals)
+    for i, v in enumerate(vals):
+        bh = ch * v / top
+        fill = PERI if v >= target else PERI_DEEP
+        out.append(f'<rect x="{x + i * step + 0.6:.1f}" y="{base - bh:.1f}" width="{step - 1.4:.1f}" height="{bh:.1f}" rx="1" fill="{fill}"/>')
+    for val, label, dash, col in [(target, f"target {target:.3f}", "2 3", PAPER), (mean, f"mean {mean:.3f}", "6 4", PERI_MID)]:
+        ly = base - ch * val / top
+        out.append(f'<line x1="{x}" x2="{x + w}" y1="{ly:.1f}" y2="{ly:.1f}" stroke="{col}" stroke-dasharray="{dash}" stroke-opacity=".8"/>')
+    out.append(hline(x, x + w, base, LINE))
+    above = sum(v >= target for v in vals)
+    ty = base - ch * target / top
+    out.append(T(x + w, ty - 6, f"target {target:.3f}", 9.5, PAPER, mono=True, anchor="end"))
+    out.append(T(x + w, base - ch * mean / top + 14, f"mean {mean:.3f}", 9.5, PERI_MID, mono=True, anchor="end"))
+    out.append(f'<rect x="{x}" y="{base + 16}" width="9" height="9" rx="2" fill="{PERI}"/>')
+    out.append(T(x + 14, base + 24, f"{above} AT OR ABOVE TARGET", 9.5, MUTED, mono=True, ls=1))
+    out.append(f'<rect x="{x + 178}" y="{base + 16}" width="9" height="9" rx="2" fill="{PERI_DEEP}"/>')
+    out.append(T(x + 192, base + 24, "BELOW", 9.5, MUTED, mono=True, ls=1))
+    return "".join(out)
+
+
+TILE_W, TILE_H = 248, 132
+DIM = "#263149"
+
+
+def tile_viz(v, x, y, w):
+    kind = v.get("type", "none")
+    out = []
+    if kind == "ratio":
+        n, of = v["n"], v["of"]
+        if of <= 12:
+            gap = 6
+            sz = min(14, (w - gap * (of - 1)) / of)
+            for i in range(of):
+                out.append(f'<rect x="{x + i * (sz + gap):.1f}" y="{y}" width="{sz:.1f}" height="{sz:.1f}" rx="3" fill="{PERI if i < n else DIM}"/>')
+        else:
+            step = w / of
+            for i in range(of):
+                out.append(f'<rect x="{x + i * step:.1f}" y="{y}" width="{max(step - 2, 1.5):.1f}" height="12" rx="1" fill="{PERI if i < n else DIM}"/>')
+    elif kind == "delta":
+        b, a = v["before"], v["after"]
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="5" rx="2.5" fill="{FAINT}"/>')
+        out.append(f'<rect x="{x}" y="{y}" width="{w * b:.1f}" height="5" rx="2.5" fill="{DIM}"/>')
+        out.append(f'<rect x="{x}" y="{y + 8}" width="{w}" height="5" rx="2.5" fill="{FAINT}"/>')
+        out.append(f'<rect x="{x}" y="{y + 8}" width="{w * a:.1f}" height="5" rx="2.5" fill="{PERI}"/>')
+    elif kind == "progress":
+        val, tgt = v["value"], v["target"]
+        scale = w / (tgt * 1.25)
+        out.append(f'<rect x="{x}" y="{y + 3}" width="{w}" height="7" rx="3.5" fill="{FAINT}"/>')
+        out.append(f'<rect x="{x}" y="{y + 3}" width="{val * scale:.1f}" height="7" rx="3.5" fill="{PERI}"/>')
+        tx = x + tgt * scale
+        out.append(f'<line x1="{tx:.1f}" x2="{tx:.1f}" y1="{y - 2}" y2="{y + 15}" stroke="{PAPER}" stroke-width="1.5"/>')
     else:
-        b.append(f'<circle cx="{rail}" cy="46" r="5.5" fill="{INK}" stroke="{PERI}" stroke-width="1.6"/>')
-    b.append(T(rail + 30, 42, m["title"], 17, PAPER, 650, ls=-0.3))
-    b.append(T(rail + 30, 66, m["text"], 13.5, SOFT))
-    b.append(T(W - 58, 50, m["value"], 24, PERI, 650, ls=-0.5, anchor="end"))
-    b.append(T(W - 58, 70, m["unit"].upper(), 9.5, MUTED, mono=True, ls=1.3, anchor="end"))
-    b.append(arrow(W - 26, 52, MUTED, 14))
-    return svg(W, h, "".join(b), f'{m["month"]} {m["year"]}: {m["title"]}. {m["text"]}. {m["value"]} {m["unit"]}')
+        out.append(f'<line x1="{x}" x2="{x + 28}" y1="{y + 6}" y2="{y + 6}" stroke="{PERI}" stroke-width="2" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+def milestone_tile(m):
+    w, h = TILE_W, TILE_H
+    pad = 20
+    size = 32 if len(m["value"]) <= 6 else 26
+    b = [kicker(pad, 32, m["date"], size=10),
+         T(pad - 1, 74, m["value"], size, PAPER, 700, ls=-0.8),
+         T(pad, 94, m["unit"].upper(), 9.5, MUTED, mono=True, ls=1.2),
+         tile_viz(m.get("viz", {}), pad, 108, w - 2 * pad)]
+    return svg(w, h, "".join(b), f'{m["date"]}: {m["value"]} {m["unit"]}')
+
+
+def rich(text):
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(text))
+
+
+def milestones_table(c):
+    rows = ['<table>', '<thead><tr><th width="252" align="left">Result</th>'
+            '<th align="left">What I built and measured</th></tr></thead>', '<tbody>']
+    for i, m in enumerate(c["milestones"]):
+        tile = img(write(f"milestone-{i}.svg", milestone_tile(m)), f'{m["value"]} {m["unit"]}', width=TILE_W)
+        links = " &nbsp;·&nbsp; ".join(f'<a href="{l["url"]}">{esc(l["label"])}&nbsp;↗</a>' for l in m["links"])
+        rows.append(f'<tr>\n<td width="252">{tile}</td>\n<td><b>{esc(m["project"])}</b><br>\n'
+                    f'{rich(m["text"])}<br>\n<sub>{links}</sub></td>\n</tr>')
+    rows += ['</tbody>', '</table>']
+    return "\n".join(rows)
 
 
 def languages(s, hidden):
@@ -635,11 +706,10 @@ def build(offline=False):
         md.append(img(write(f'research-{r["slug"]}.svg', research_card(r)), r["title"], "100%", r["url"]))
         md.append("")
 
-    sec("04", "Milestones", "results · benchmarks")
-    ms = c["milestones"]
-    for i, m in enumerate(ms):
-        md.append(img(write(f"milestone-{i}.svg", milestone_row(m, i == 0, i == len(ms) - 1)),
-                      f'{m["month"]} {m["year"]}: {m["title"]}', "100%", m["url"]))
+    sec("04", "Milestones", "results with evidence")
+    if c.get("milestones_intro"):
+        md.append(f'<p><sub>{esc(c["milestones_intro"])}</sub></p>\n')
+    md.append(milestones_table(c))
     md.append("")
 
     sec("05", "Stack", "tools i reach for")

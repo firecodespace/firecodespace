@@ -1,6 +1,5 @@
 {
   "_readme": "Everything the profile says lives here. Edit, then run: python3 scripts/build.py (the daily workflow also runs it). Numbers in banner stats and languages are fetched live; everything else is written by hand.",
-
   "person": {
     "name": "Yash Bendersh",
     "handle": "firecodespace",
@@ -9,18 +8,37 @@
     "motto": "Терпи. Работай. Побеждай.",
     "motto_en": "Endure. Work. Win."
   },
-
   "links": [
-    { "label": "yashbendersh.com", "url": "https://www.yashbendersh.com" },
-    { "label": "xarchlabs.com", "url": "https://xarchlabs.com" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yash-bendersh-8a804a227/" },
-    { "label": "X", "url": "https://x.com/yashbendresh" },
-    { "label": "YouTube", "url": "https://www.youtube.com/@firecodespace" },
-    { "label": "hello@xarchlabs.com", "url": "mailto:hello@xarchlabs.com" }
+    {
+      "label": "yashbendersh.com",
+      "url": "https://www.yashbendersh.com"
+    },
+    {
+      "label": "xarchlabs.com",
+      "url": "https://xarchlabs.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yash-bendersh-8a804a227/"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/yashbendresh"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@firecodespace"
+    },
+    {
+      "label": "hello@xarchlabs.com",
+      "url": "mailto:hello@xarchlabs.com"
+    }
   ],
-
   "intro": {
-    "headline": ["I build AI that {remembers}, {reasons}", "and keeps working when the network doesn't."],
+    "headline": [
+      "I build AI that {remembers}, {reasons}",
+      "and keeps working when the network doesn't."
+    ],
     "columns": [
       {
         "label": "Who",
@@ -36,7 +54,6 @@
       }
     ]
   },
-
   "featured": {
     "slug": "mint",
     "kicker": "Featured  ·  Currently building",
@@ -44,14 +61,22 @@
     "subtitle": "Offline-first AI memory for the edge",
     "text": "Remembers what you tell it, sorts knowledge into subjects on its own, answers in milliseconds without a network, and syncs with the cloud only what it decides may leave the device.",
     "metrics": [
-      { "value": "1.00", "label": "top-1 hit rate, up from 0.50" },
-      { "value": "5.2 ms", "label": "median retrieval, offline" },
-      { "value": "44 / 44", "label": "privacy-policy cases correct" }
+      {
+        "value": "1.00",
+        "label": "top-1 hit rate, up from 0.50"
+      },
+      {
+        "value": "5.2 ms",
+        "label": "median retrieval, offline"
+      },
+      {
+        "value": "44 / 44",
+        "label": "privacy-policy cases correct"
+      }
     ],
     "stack": "Rust · Tauri · Qdrant Edge · fastembed · Ollama",
     "url": "https://github.com/firecodespace/mint"
   },
-
   "projects": [
     {
       "slug": "homesol",
@@ -60,8 +85,14 @@
       "title": "homesol",
       "text": "Tap a roof and get the whole solar decision: panel layout, a year of shadows traced to their causes, cost after subsidy and payback. Claude explains; plain code does the math.",
       "metrics": [
-        { "value": "~1 min", "label": "from one tap to a full plan" },
-        { "value": "0.25 m", "label": "height grid from 3D survey" }
+        {
+          "value": "~1 min",
+          "label": "from one tap to a full plan"
+        },
+        {
+          "value": "0.25 m",
+          "label": "height grid from 3D survey"
+        }
       ],
       "stack": "Next.js · FastAPI · Bedrock · Strands Agents",
       "url": "https://github.com/firecodespace/homesol"
@@ -73,8 +104,14 @@
       "title": "PrismBot",
       "text": "An Android overlay assistant that runs LLaMA fully on the phone. Role adapters for study, code, travel and wellness, fine-tuned with LoRA while the device idles or charges.",
       "metrics": [
-        { "value": "4", "label": "persona adapters, sandboxed" },
-        { "value": "0", "label": "chats sent to a cloud model" }
+        {
+          "value": "4",
+          "label": "persona adapters, sandboxed"
+        },
+        {
+          "value": "0",
+          "label": "chats sent to a cloud model"
+        }
       ],
       "stack": "Next.js · FastAPI · llama.cpp · QLoRA",
       "url": "https://github.com/firecodespace/ai-challenge-submission-42X007"
@@ -86,8 +123,14 @@
       "title": "Duality UR3 Arm",
       "text": "Plain-English tasks become robot motion. Gemini plans, eleven tools drive a UR3 arm in ROS 2 and FalconSim, and fallbacks keep every run from crashing.",
       "metrics": [
-        { "value": "6", "label": "manipulation tasks" },
-        { "value": "11", "label": "robot tools to plan with" }
+        {
+          "value": "6",
+          "label": "manipulation tasks"
+        },
+        {
+          "value": "11",
+          "label": "robot tools to plan with"
+        }
       ],
       "stack": "Gemini · ROS 2 · FalconSim · Python",
       "url": "https://github.com/firecodespace/42X007-Duality-Robotic-Arm"
@@ -99,21 +142,45 @@
       "title": "Monolith",
       "text": "A calm New Tab: a liquid-glass clock over a photo and your week from Google Calendar along the bottom. No servers, no analytics, and it works offline.",
       "metrics": [
-        { "value": "~20 kB", "label": "of JavaScript, gzipped" },
-        { "value": "0", "label": "servers or trackers" }
+        {
+          "value": "~20 kB",
+          "label": "of JavaScript, gzipped"
+        },
+        {
+          "value": "0",
+          "label": "servers or trackers"
+        }
       ],
       "stack": "TypeScript · Chrome extension · Calendar API",
       "url": "https://github.com/firecodespace/monolith"
     }
   ],
-
   "also": [
-    { "title": "HackFlix", "text": "Finds hackathons and builds balanced teams with Gemini", "stack": "GDG EurekaHacks · Firestore", "url": "https://github.com/firecodespace/42X007-GDG-EurekaHacks" },
-    { "title": "Gladiator Arena", "text": "A C++ fighting game with on-chain trophies and rewards", "stack": "SFML · Solidity · Hardhat", "url": "https://github.com/firecodespace/Gladiator-Arena" },
-    { "title": "NexusAI", "text": "Invoice OCR, GST reconciliation and cash-flow forecasts", "stack": "FastAPI · Tesseract · Llama 3", "url": "https://github.com/firecodespace/NexusAI" },
-    { "title": "xFactory", "text": "Defect detection and machine health for small factories", "stack": "YOLOv8 · FastAPI · OpenCV", "url": "https://github.com/firecodespace/xfactory" }
+    {
+      "title": "HackFlix",
+      "text": "Finds hackathons and builds balanced teams with Gemini",
+      "stack": "GDG EurekaHacks · Firestore",
+      "url": "https://github.com/firecodespace/42X007-GDG-EurekaHacks"
+    },
+    {
+      "title": "Gladiator Arena",
+      "text": "A C++ fighting game with on-chain trophies and rewards",
+      "stack": "SFML · Solidity · Hardhat",
+      "url": "https://github.com/firecodespace/Gladiator-Arena"
+    },
+    {
+      "title": "NexusAI",
+      "text": "Invoice OCR, GST reconciliation and cash-flow forecasts",
+      "stack": "FastAPI · Tesseract · Llama 3",
+      "url": "https://github.com/firecodespace/NexusAI"
+    },
+    {
+      "title": "xFactory",
+      "text": "Defect detection and machine health for small factories",
+      "stack": "YOLOv8 · FastAPI · OpenCV",
+      "url": "https://github.com/firecodespace/xfactory"
+    }
   ],
-
   "research": [
     {
       "slug": "exotessp",
@@ -123,12 +190,99 @@
       "subtitle": "Finding exoplanets in noisy TESS light curves",
       "abstract": "A physics-informed pipeline that cleans raw space-telescope light curves, finds periodic dips, tells planets from eclipsing binaries and blends, and fits each transit with Bayesian uncertainty. It trains on signals injected into real noise, so it needs no labelled set.",
       "metrics": [
-        { "value": "15,630", "label": "stars analysed" },
-        { "value": "839", "label": "candidates fitted" },
-        { "value": "27 / 36", "label": "confirmed planets found" }
+        {
+          "value": "15,630",
+          "label": "stars analysed"
+        },
+        {
+          "value": "839",
+          "label": "candidates fitted"
+        },
+        {
+          "value": "27 / 36",
+          "label": "confirmed planets found"
+        }
       ],
       "note": "Period of TIC 238176110 recovered as 2.79858 d, matching ExoFOP",
       "url": "https://github.com/firecodespace/exotessp"
+    },
+    {
+      "slug": "coresum",
+      "figure": "@f1",
+      "kicker": "Research  ·  Video understanding  ·  2026",
+      "title": "CORE-Sum",
+      "subtitle": "Coherent video summaries  ·  DTU × Amity",
+      "abstract": "A multi-stage summarizer: adaptive sampling, VideoMAE, DINOv2 and CLIP features, LLM reasoning over intervals, and a Frame Coherence Graph that keeps consecutive frames connected. A Ridge importance scorer trained on ~6,300 real CLIP-text pairs replaced a heuristic, LLM-based one.",
+      "metrics": [
+        {
+          "value": "0.307",
+          "label": "mean F1, 50 TVSum videos"
+        },
+        {
+          "value": "81.5%",
+          "label": "interval coverage"
+        },
+        {
+          "value": "96.8%",
+          "label": "of 996 LLM calls parsed"
+        }
+      ],
+      "f1": [
+        0.409,
+        0.396,
+        0.387,
+        0.382,
+        0.372,
+        0.372,
+        0.37,
+        0.358,
+        0.357,
+        0.354,
+        0.352,
+        0.351,
+        0.35,
+        0.345,
+        0.343,
+        0.339,
+        0.336,
+        0.332,
+        0.327,
+        0.325,
+        0.315,
+        0.31,
+        0.302,
+        0.3,
+        0.299,
+        0.292,
+        0.288,
+        0.284,
+        0.283,
+        0.282,
+        0.281,
+        0.281,
+        0.28,
+        0.277,
+        0.277,
+        0.275,
+        0.275,
+        0.275,
+        0.272,
+        0.269,
+        0.265,
+        0.264,
+        0.261,
+        0.26,
+        0.254,
+        0.252,
+        0.246,
+        0.224,
+        0.214,
+        0.207
+      ],
+      "f1_mean": 0.307,
+      "f1_target": 0.317,
+      "note": "Run R18 · fully local · Llama 3.2 · research in progress",
+      "url": "https://www.yashbendersh.com/research"
     },
     {
       "slug": "memory",
@@ -138,27 +292,206 @@
       "subtitle": "Memory as retrieval, not weights",
       "abstract": "Most assistant memory is storage plus selective recall into context. I tested what that takes on Mint's engine: 20 graded questions built around real failure modes, 150 hard distractors, and labelled cases for privacy, versions and capture.",
       "bars": [
-        { "label": "Hit@1", "before": 0.50, "after": 1.00 },
-        { "label": "MRR", "before": 0.66, "after": 1.00 },
-        { "label": "nDCG@6", "before": 0.68, "after": 0.93 },
-        { "label": "Topic F1", "before": 0.733, "after": 0.944 }
+        {
+          "label": "Hit@1",
+          "before": 0.5,
+          "after": 1.0
+        },
+        {
+          "label": "MRR",
+          "before": 0.66,
+          "after": 1.0
+        },
+        {
+          "label": "nDCG@6",
+          "before": 0.68,
+          "after": 0.93
+        },
+        {
+          "label": "Topic F1",
+          "before": 0.733,
+          "after": 0.944
+        }
       ],
       "note": "Essay on yashbendersh.com  ·  benchmark code in the Mint repo",
       "url": "https://www.yashbendersh.com/blog/c579vtf9"
     }
   ],
-
   "milestones": [
-    { "month": "Oct", "year": "2026", "title": "Mint retrieval benchmark", "text": "Top-1 hit rate from 0.50 to 1.00, still 1.00 with 150 distractors", "value": "5.2 ms", "unit": "median", "url": "https://github.com/firecodespace/mint#6-benchmarks-and-tests", "highlight": true },
-    { "month": "Oct", "year": "2026", "title": "homesol goes live on AWS", "text": "Wrote up how the AI explains while deterministic code calculates", "value": "1 tap", "unit": "to a plan", "url": "https://www.yashbendersh.com/blog/h7ttvpjf" },
-    { "month": "Oct", "year": "2026", "title": "Environmental Hacks, DTU", "text": "Judged score at Delhi Technological University", "value": "25/30", "unit": "score", "url": "https://www.yashbendersh.com/about" },
-    { "month": "Jun", "year": "2026", "title": "EXOTESSP on a full TESS sector", "text": "Recovered NASA-confirmed planets with no labelled training set", "value": "75%", "unit": "27 of 36", "url": "https://github.com/firecodespace/exotessp", "highlight": true },
-    { "month": "Feb", "year": "2026", "title": "LLM-controlled UR3 robotic arm", "text": "Natural-language tasks executed in ROS 2 and FalconSim", "value": "6", "unit": "tasks", "url": "https://github.com/firecodespace/42X007-Duality-Robotic-Arm" },
-    { "month": "Sep", "year": "2025", "title": "Samsung PRISM AI challenge", "text": "Submitted PrismBot, an on-device LLM assistant for Android", "value": "LLaMA", "unit": "on-device", "url": "https://samsung-prism-frontend.vercel.app/chatbot" },
-    { "month": "Jan", "year": "2024", "title": "Founded 42X007", "text": "A club for ambitious builds and emerging tech", "value": "Club", "unit": "founder", "url": "https://www.yashbendersh.com/about" }
+    {
+      "date": "Oct 2026",
+      "value": "1.00",
+      "unit": "top-1 hit rate",
+      "viz": {
+        "type": "delta",
+        "before": 0.5,
+        "after": 1.0
+      },
+      "project": "Mint",
+      "text": "Retrieval over a labelled corpus with **20 graded questions** built around real failure modes. Top-1 hit rate **0.50 → 1.00**, MRR **0.66 → 1.00**, **5.2 ms** median latency on device, and still **1.00** with **150 hard distractors** added.",
+      "links": [
+        {
+          "label": "Benchmark & method",
+          "url": "https://github.com/firecodespace/mint#6-benchmarks-and-tests"
+        }
+      ]
+    },
+    {
+      "date": "Oct 2026",
+      "value": "44/44",
+      "unit": "privacy decisions",
+      "viz": {
+        "type": "ratio",
+        "n": 44,
+        "of": 44
+      },
+      "project": "Mint sync",
+      "text": "The sync policy decides what may leave the device: precision and recall **1.000** on **44 labelled cases**, and **7 of 7** two-device scenarios passed against a real Qdrant Server.",
+      "links": [
+        {
+          "label": "Test cases",
+          "url": "https://github.com/firecodespace/mint#6-benchmarks-and-tests"
+        }
+      ]
+    },
+    {
+      "date": "Oct 2026",
+      "value": "~1 min",
+      "unit": "tap to full plan",
+      "viz": {
+        "type": "none"
+      },
+      "project": "homesol",
+      "text": "A complete rooftop solar plan from one tap: site model at **0.25 m** from Google's 3D survey, shadows simulated **every half hour for a year**, cost and payback after subsidy. Every number comes from deterministic code. Live on AWS.",
+      "links": [
+        {
+          "label": "Write-up",
+          "url": "https://www.yashbendersh.com/blog/h7ttvpjf"
+        },
+        {
+          "label": "3-min demo",
+          "url": "https://www.youtube.com/watch?v=QwJxYxqNJF4"
+        }
+      ]
+    },
+    {
+      "date": "Oct 2026",
+      "value": "25/30",
+      "unit": "judged score",
+      "viz": {
+        "type": "ratio",
+        "n": 25,
+        "of": 30
+      },
+      "project": "Environmental Hacks, DTU",
+      "text": "Scored **25 out of 30** from the judges at Delhi Technological University's environmental hackathon.",
+      "links": [
+        {
+          "label": "About",
+          "url": "https://www.yashbendersh.com/about"
+        }
+      ]
+    },
+    {
+      "date": "Jul 2026",
+      "value": "0.307",
+      "unit": "mean F1 · TVSum",
+      "viz": {
+        "type": "progress",
+        "value": 0.3065,
+        "target": 0.317,
+        "label": "target 0.317"
+      },
+      "project": "CORE-Sum",
+      "text": "Multi-stage video summarization evaluated on **50 TVSum videos**, fully local. Mean F1 **0.307** against a **0.317** target, **81.5%** interval coverage, **96.8%** of **996** LLM calls parsed. Research with DTU × Amity, still improving.",
+      "links": [
+        {
+          "label": "Research",
+          "url": "https://www.yashbendersh.com/research"
+        }
+      ]
+    },
+    {
+      "date": "Jun 2026",
+      "value": "27/36",
+      "unit": "confirmed planets",
+      "viz": {
+        "type": "ratio",
+        "n": 27,
+        "of": 36
+      },
+      "project": "EXOTESSP",
+      "text": "A full TESS sector of **15,630 stars**: **2,542** transit signals, **839** candidates fitted with MCMC uncertainty, **27 of 36** NASA-confirmed planets recovered without a labelled training set. TIC 238176110's period matched ExoFOP at **2.79858 d**.",
+      "links": [
+        {
+          "label": "Results & figures",
+          "url": "https://github.com/firecodespace/exotessp"
+        }
+      ]
+    },
+    {
+      "date": "Feb 2026",
+      "value": "6",
+      "unit": "tasks from plain English",
+      "viz": {
+        "type": "ratio",
+        "n": 6,
+        "of": 6
+      },
+      "project": "Duality UR3 arm",
+      "text": "Gemini turns natural-language instructions into plans over **11 robot tools**, run on a UR3 arm in ROS 2 and FalconSim across **6 tasks** from pick-and-place to adaptive placement, with retries and fallbacks.",
+      "links": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/firecodespace/42X007-Duality-Robotic-Arm"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "value": "Founder",
+      "unit": "& CEO, Xarch Labs",
+      "viz": {
+        "type": "none"
+      },
+      "project": "Xarch Labs",
+      "text": "Started a lab for AI products across agentic systems, developer tools and AI-native computing. First up: a beta agent-workflow debugger, shaped with developers giving constant feedback.",
+      "links": [
+        {
+          "label": "xarchlabs.com",
+          "url": "https://xarchlabs.com"
+        }
+      ]
+    },
+    {
+      "date": "Jan 2024",
+      "value": "42X007",
+      "unit": "club, founded",
+      "viz": {
+        "type": "none"
+      },
+      "project": "42X007",
+      "text": "A tech and innovation club for ambitious builds and emerging technology. Its teams shipped HackFlix, PrismBot and the UR3 arm.",
+      "links": [
+        {
+          "label": "About",
+          "url": "https://www.yashbendersh.com/about"
+        }
+      ]
+    }
   ],
-
-  "hide_languages": ["Makefile", "CMake", "Batchfile", "PowerShell", "Dockerfile", "Procfile", "Jupyter Notebook", "HTML", "CSS", "SCSS"],
-
-  "stack_icons": "py,ts,rust,cpp,react,nextjs,tauri,fastapi,pytorch,tensorflow,opencv,ros,aws,docker,postgres,linux,git,solidity"
+  "hide_languages": [
+    "Makefile",
+    "CMake",
+    "Batchfile",
+    "PowerShell",
+    "Dockerfile",
+    "Procfile",
+    "Jupyter Notebook",
+    "HTML",
+    "CSS",
+    "SCSS"
+  ],
+  "stack_icons": "py,ts,rust,cpp,react,nextjs,tauri,fastapi,pytorch,tensorflow,opencv,ros,aws,docker,postgres,linux,git,solidity",
+  "milestones_intro": "Every number below comes from a run, a test suite or a judged result, with a link to where it can be checked."
 }
