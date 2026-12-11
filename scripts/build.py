@@ -10,6 +10,7 @@ GITHUB_TOKEN, when set, gives exact language byte counts via GraphQL.
 """
 
 import base64
+import hashlib
 import datetime as dt
 import html
 import json
@@ -142,7 +143,8 @@ def arrow(x, y, color=PERI, size=15):
 def write(name, content):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(content, encoding="utf-8")
-    return f"{OUT_REL}/{name}"
+    # The content hash changes the URL whenever the card changes, so browsers drop stale copies.
+    return f"{OUT_REL}/{name}?v={hashlib.sha1(content.encode()).hexdigest()[:8]}"
 
 
 # ------------------------------------------------------------------ stats --
@@ -711,13 +713,6 @@ def build(offline=False):
     md.append("</p>\n")
     md.append(img(write("languages.svg", languages(s, set(c.get("hide_languages", [])))), "Languages", "100%"))
     md.append("")
-
-    sec("06", "Activity", "the last twelve months")
-    base = f"https://raw.githubusercontent.com/{user}/{user}/output"
-    md.append('<picture>')
-    md.append(f'  <source media="(prefers-color-scheme: dark)" srcset="{base}/github-snake-dark.svg">')
-    md.append(f'  <img src="{base}/github-snake.svg" alt="Contribution graph being eaten by a snake" width="100%">')
-    md.append("</picture>\n")
 
     md.append("<br>\n")
     md.append(img(write("footer.svg", footer(c, s)), c["person"]["motto_en"], "100%"))
