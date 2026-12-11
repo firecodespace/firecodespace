@@ -303,30 +303,35 @@ def stars_field(x0, y0, x1, y1, n, seed):
 
 
 def banner(c, s):
+    """The logo fills the left side and fades into black; the text sits over the fade."""
     p = c["person"]
     h = 300
-    x = 336
-    b = [image(0, 0, h, h, "assets/img/logo-tile.png")]
-    b.append(stars_field(620, 12, W - 16, 104, 30, 7))
-    b.append(kicker(x, 66, p["role"], size=12))
-    b.append(T(x - 3, 126, p["name"], 58, PAPER, 700, ls=-1.6))
-    b.append(f'<text x="{x}" y="160" class="m" font-size="15"><tspan fill="{PERI}">@{esc(p["handle"])}</tspan>'
+    x = 318
+    size = 392
+    fade = (f'<linearGradient id="fadeR" gradientUnits="userSpaceOnUse" x1="96" y1="0" x2="440" y2="0">'
+            f'<stop offset="0" stop-color="{INK}" stop-opacity="0"/>'
+            f'<stop offset=".55" stop-color="{INK}" stop-opacity=".78"/>'
+            f'<stop offset="1" stop-color="{INK}"/></linearGradient>'
+            f'<linearGradient id="fadeV" x1="0" x2="0" y1="0" y2="1">'
+            f'<stop offset="0" stop-color="{INK}" stop-opacity=".35"/><stop offset=".25" stop-color="{INK}" stop-opacity="0"/>'
+            f'<stop offset=".75" stop-color="{INK}" stop-opacity="0"/><stop offset="1" stop-color="{INK}" stop-opacity=".45"/></linearGradient>')
+    b = [image(-18, (h - size) / 2, size, size, "assets/img/logo-tile.png", 'opacity=".8"'),
+         f'<rect width="{W}" height="{h}" fill="url(#fadeR)"/>',
+         f'<rect width="{W}" height="{h}" fill="url(#fadeV)"/>']
+    b.append(kicker(x, 74, p["role"], fill=PERI_MID, size=11))
+    b.append(T(x - 2, 126, p["name"], 50, PAPER, 650, ls=-1.4))
+    b.append(f'<text x="{x}" y="156" class="m" font-size="13.5"><tspan fill="{PERI}">@{esc(p["handle"])}</tspan>'
              f'<tspan fill="{MUTED}">  ·  yashbendersh.com</tspan></text>')
-    b.append(T(x, 197, p["tagline"], 17, SOFT))
-    tw = text_width(p["tagline"], 17)
-    b.append(f'<rect x="{x + tw + 4:.0f}" y="183" width="9" height="17" fill="{PERI}">'
-             '<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
-    b.append(hline(x, W - 32, 224))
+    b.append(T(x, 190, p["tagline"], 15.5, SOFT))
     keys = c.get("banner_stats", ["contributions", "longest_streak", "commits", "outside_repos"])
     cells = [(BANNER_STATS[k][0].format(s.get(k, 0)), BANNER_STATS[k][1]) for k in keys[:4]]
-    cw = (W - 32 - x) / 4
+    b.append(hline(x, W - 36, 220, "#1A1D23"))
+    cw = (W - 36 - x) / 4
     for i, (v, lab) in enumerate(cells):
         cx = x + i * cw
-        if i:
-            b.append(f'<line x1="{cx - 14:.0f}" x2="{cx - 14:.0f}" y1="240" y2="280" stroke="{LINE}"/>')
-        b.append(T(cx, 263, v, 25, PAPER, 600, ls=-0.4))
-        b.append(T(cx, 282, lab.upper(), 9.5, MUTED, mono=True, ls=1.3))
-    return svg(W, h, "".join(b), f'{p["name"]} (@{p["handle"]}), {p["role"]}. {p["tagline"]}')
+        b.append(T(cx, 256, v, 21, PAPER, 600, ls=-0.3))
+        b.append(T(cx, 274, lab.upper(), 9, MUTED, mono=True, ls=1.3))
+    return svg(W, h, "".join(b), f'{p["name"]} (@{p["handle"]}), {p["role"]}. {p["tagline"]}', fade)
 
 
 def pill(label):
