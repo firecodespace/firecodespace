@@ -595,65 +595,17 @@ def f1_figure(x, y, w, h, r):
     return "".join(out)
 
 
-TILE_W, TILE_H = 248, 132
-DIM = "#263149"
-
-
-def tile_viz(v, x, y, w):
-    kind = v.get("type", "none")
-    out = []
-    if kind == "ratio":
-        n, of = v["n"], v["of"]
-        if of <= 12:
-            gap = 6
-            sz = min(14, (w - gap * (of - 1)) / of)
-            for i in range(of):
-                out.append(f'<rect x="{x + i * (sz + gap):.1f}" y="{y}" width="{sz:.1f}" height="{sz:.1f}" rx="3" fill="{PERI if i < n else DIM}"/>')
-        else:
-            step = w / of
-            for i in range(of):
-                out.append(f'<rect x="{x + i * step:.1f}" y="{y}" width="{max(step - 2, 1.5):.1f}" height="12" rx="1" fill="{PERI if i < n else DIM}"/>')
-    elif kind == "delta":
-        b, a = v["before"], v["after"]
-        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="5" rx="2.5" fill="{FAINT}"/>')
-        out.append(f'<rect x="{x}" y="{y}" width="{w * b:.1f}" height="5" rx="2.5" fill="{DIM}"/>')
-        out.append(f'<rect x="{x}" y="{y + 8}" width="{w}" height="5" rx="2.5" fill="{FAINT}"/>')
-        out.append(f'<rect x="{x}" y="{y + 8}" width="{w * a:.1f}" height="5" rx="2.5" fill="{PERI}"/>')
-    elif kind == "progress":
-        val, tgt = v["value"], v["target"]
-        scale = w / (tgt * 1.25)
-        out.append(f'<rect x="{x}" y="{y + 3}" width="{w}" height="7" rx="3.5" fill="{FAINT}"/>')
-        out.append(f'<rect x="{x}" y="{y + 3}" width="{val * scale:.1f}" height="7" rx="3.5" fill="{PERI}"/>')
-        tx = x + tgt * scale
-        out.append(f'<line x1="{tx:.1f}" x2="{tx:.1f}" y1="{y - 2}" y2="{y + 15}" stroke="{PAPER}" stroke-width="1.5"/>')
-    else:
-        out.append(f'<line x1="{x}" x2="{x + 28}" y1="{y + 6}" y2="{y + 6}" stroke="{PERI}" stroke-width="2" stroke-linecap="round"/>')
-    return "".join(out)
-
-
-def milestone_tile(m):
-    w, h = TILE_W, TILE_H
-    pad = 20
-    size = 32 if len(m["value"]) <= 6 else 26
-    b = [kicker(pad, 32, m["date"], size=10),
-         T(pad - 1, 74, m["value"], size, PAPER, 700, ls=-0.8),
-         T(pad, 94, m["unit"].upper(), 9.5, MUTED, mono=True, ls=1.2),
-         tile_viz(m.get("viz", {}), pad, 108, w - 2 * pad)]
-    return svg(w, h, "".join(b), f'{m["date"]}: {m["value"]} {m["unit"]}')
-
-
 def rich(text):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(text))
 
 
 def milestones_table(c):
-    rows = ['<table>', '<thead><tr><th width="252" align="left">Result</th>'
+    rows = ['<table>', '<thead><tr><th width="180" align="left">Result</th>'
             '<th align="left">What I built and measured</th></tr></thead>', '<tbody>']
-    for i, m in enumerate(c["milestones"]):
-        tile = img(write(f"milestone-{i}.svg", milestone_tile(m)), f'{m["value"]} {m["unit"]}', width=TILE_W)
+    for m in c["milestones"]:
         links = " &nbsp;·&nbsp; ".join(f'<a href="{l["url"]}">{esc(l["label"])}&nbsp;↗</a>' for l in m["links"])
-        rows.append(f'<tr>\n<td width="252">{tile}</td>\n<td><b>{esc(m["project"])}</b><br>\n'
-                    f'{rich(m["text"])}<br>\n<sub>{links}</sub></td>\n</tr>')
+        rows.append(f'<tr>\n<td width="180"><b>{esc(m["value"])}</b><br>\n<sub>{esc(m["unit"])} · {esc(m["date"])}</sub></td>\n'
+                    f'<td><b>{esc(m["project"])}</b>: {rich(m["text"])}<br>\n<sub>{links}</sub></td>\n</tr>')
     rows += ['</tbody>', '</table>']
     return "\n".join(rows)
 
