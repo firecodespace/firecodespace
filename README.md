@@ -117,7 +117,7 @@
   <img src="https://skillicons.dev/icons?i=py,ts,rust,cpp,react,nextjs,tauri,fastapi,pytorch,tensorflow,opencv,ros,aws,docker,postgres,linux,git,solidity&theme=dark&perline=9" alt="Tech stack">
 </p>
 
-<img src="assets/generated/languages.svg?v=a1306d00" alt="Languages" width="100%">
+<img src="assets/generated/languages.svg?v=532ca87c" alt="Languages" width="100%">
 
 <br>
 
